@@ -26,3 +26,16 @@ ffmpeg -i inputfile.mp4 -vf "drawtext=text=Andela:fontfile=rout.ttf:x=20:y=100:f
     * _**x:**_ x-coordinate of the text to be drawn
     * _**y:**_ y-coordinate of the text to be drawn
 
+### 4. Crop out specific portions of video
+
+```
+ffmpeg -i inputfile.mp4 -vf "crop=w=200:h=100:x=10:y=10" outputfile.mp4
+```
+
+* _**crop:**_  Filter for cropping out video portions
+    * _**w:**_ Width of the the cropped video
+    * _**h:**_ Height of the cropped video
+    * _**x:**_ x-coordinate to start the cropping
+    * _**y:**_ y-coordinate to start the cropping
+
+
