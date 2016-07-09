@@ -53,3 +53,8 @@ ffmpeg -i inputfile.mp4 -filter_complex "split [left][tmp]; [tmp] hflip[right]; 
 ffmpeg -i inputfile1.mp4 -i inputfile2.mp3 -filter_complex "[0][1] amix=inputs=2" outputfile.mp4
 ```
 * _**amix**_ filter merges various audio streams into a single output stream
+
+### 6. Double the playing speed of a video
+```
+ ffmpeg -i inputfile.mp4 -filter_complex "[0:v] setpts=0.5*PTS [v]; [0:a] atempo=2.0 [a]" -map [v] -map [a] outputfile.mp4
+```
