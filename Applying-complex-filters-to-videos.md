@@ -1,0 +1,33 @@
+### 1. Combining several videos together:
+```
+ffmpeg -i inputfile1.mp4 -i inputfile2.mp4 -filter_complex "[0:0][0:1][1:0][1:1] concat=n=2:v=1:a=1" outputfile.mp4
+```
+* _**[0:0]:**_ InputFile 1, Stream 0
+* _**concat**_ Concat filter to concatenate several streams
+    * _**n**_ number of input streams
+    * _**v**_ number of output video streams
+    * _**a**_ number of output audio streams
+
+### 2. Overlay an image on video:
+
+```
+ffmpeg -i inputfile1.mp4 -i inputfile2.jpg -filter_complex "[1] scale=w=200:h=100 [tmp]; [0][tmp] overlay=x=10:y=10" outputfile.mp4
+```
+
+* _**[1]:**_ selects inputfile2.jpg
+* _**scale**_ Scale an inputfile to specified size
+    * _**w**_ width of inputfile
+    * _**h**_ height of inputfile
+* _**overlay**_ Overlay image on inputfile
+    * _**x**_ x-coordinate to start image overlay
+    * _**y**_ y-coordinate to start image overlay
+
+### 3. Left to Right Scrolling Effect to Overlay image:
+
+```
+ffmpeg -i inputfile1.mp4 -i inputfile2.jpg -filter_complex "[1] scale=100:100 [tmp]; [0][tmp] overlay=x=if(gte(t,2), t*100, 10):y=30" outputfile.mp4
+```
+
+* _**if**_ if expression. Evaluates to second argument if condition is true otherwise, it defaults to third argument.
+*  _**t**_ timestamps in seconds
+* _**gte**_ greater than or equal to expression
