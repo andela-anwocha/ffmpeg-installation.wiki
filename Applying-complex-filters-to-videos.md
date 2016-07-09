@@ -22,12 +22,28 @@ ffmpeg -i inputfile1.mp4 -i inputfile2.jpg -filter_complex "[1] scale=w=200:h=10
     * _**x**_ x-coordinate to start image overlay
     * _**y**_ y-coordinate to start image overlay
 
+### OR
+
+```
+ffmpeg -i inputfile1.mp4 -lavfi "movie=inputfile2.jpg:s=v, scale=w=200:h=100 [tmp]; [0][tmp] overlay=x=10:y=10" outputfile.mp4
+```
+* _**movie**_ Specifies a video source
+
+
 ### 3. Left to Right Scrolling Effect to Overlay image:
 
 ```
-ffmpeg -i inputfile1.mp4 -i inputfile2.jpg -filter_complex "[1] scale=100:100 [tmp]; [0][tmp] overlay=x=if(gte(t,2), t*100, 10):y=30" outputfile.mp4
+ffmpeg -i inputfile1.mp4 -i inputfile2.jpg -filter_complex "[1] scale=100:100 [tmp]; [0][tmp] overlay=x='if(gte(t,2), t*100, 10)':y=30" outputfile.mp4
 ```
 
 * _**if**_ if expression. Evaluates to second argument if condition is true otherwise, it defaults to third argument.
 *  _**t**_ timestamps in seconds
 * _**gte**_ greater than or equal to expression
+
+### 4. Mirror Effect to input video
+```
+ffmpeg -i inputfile.mp4 -filter_complex "split [left][tmp]; [tmp] hflip[right]; [left][right] hstack" outputfile.mp4
+```
+* _**split**_ Splits a stream into two streams identical to the original stream
+*_**hflip**_ flips a stream in the x-direction
+*_**hstack**_ places two video streams side by side
