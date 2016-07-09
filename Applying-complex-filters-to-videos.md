@@ -47,3 +47,9 @@ ffmpeg -i inputfile.mp4 -filter_complex "split [left][tmp]; [tmp] hflip[right]; 
 * _**split**_ Splits a stream into two streams identical to the original stream
 * _**hflip**_ flips a stream in the x-direction
 * _**hstack**_ places two video streams side by side
+
+### 5. Use Audio music as background of video
+```
+ffmpeg -i inputfile1.mp4 -i inputfile2.mp3 -filter_complex "[0][1] amix=inputs=2" outputfile.mp4
+```
+* _**amix**_ filter merges various audio streams into a single output stream
