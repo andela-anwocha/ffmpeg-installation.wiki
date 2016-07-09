@@ -45,5 +45,5 @@ ffmpeg -i inputfile1.mp4 -i inputfile2.jpg -filter_complex "[1] scale=100:100 [t
 ffmpeg -i inputfile.mp4 -filter_complex "split [left][tmp]; [tmp] hflip[right]; [left][right] hstack" outputfile.mp4
 ```
 * _**split**_ Splits a stream into two streams identical to the original stream
-*_**hflip**_ flips a stream in the x-direction
-*_**hstack**_ places two video streams side by side
+* _**hflip**_ flips a stream in the x-direction
+* _**hstack**_ places two video streams side by side
