@@ -39,3 +39,8 @@ ffmpeg -i inputfile.mp4 -vf "crop=w=200:h=100:x=10:y=10" outputfile.mp4
     * _**y:**_ y-coordinate to start the cropping
 
 
+### 5. Applying a mask to remove watermark
+
+```
+ffmpeg -i inputfile.mp4 -vf "delogo=x=10:y=10:h=200:w=100:band=10" outputfile.mp4
+```
