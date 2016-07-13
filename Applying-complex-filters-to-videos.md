@@ -40,6 +40,15 @@ ffmpeg -i inputfile1.mp4 -i inputfile2.jpg -filter_complex "[1] scale=100:100 [t
 *  _**t**_ timestamps in seconds
 * _**gte**_ greater than or equal to expression
 
+### 5. Fade filter to image
+```
+ffmpeg -i inputfile1.mp4 -loop 1 -i inputfile2.jpg -filter_complex "[1] format=rgba, scale=200:100, fade=t=out:st=1:d=4:alpha=1 [over]; [0][over] overlay=x=10:y=10:shortest=1" outputfile.mp4
+```
+
+* _**loop**_ loops image infinitely
+*  _**rgba**_ specifies rgba pixel format for stream
+*  _**fade**_ filter to fade input video streams
+
 ### 4. Mirror Effect to input video
 ```
 ffmpeg -i inputfile.mp4 -filter_complex "split [left][tmp]; [tmp] hflip[right]; [left][right] hstack" outputfile.mp4
